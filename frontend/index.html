@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Multi-Service Demo</title>
+</head>
+<body>
+    <h1>ALO VŨ À VŨ</h1>
+    <p>Time API (/time): <span id="time">Loading...</span></p>
+    <p>Info API (/info): <span id="info">Loading...</span></p>
+
+    <script>
+        fetch('/time')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('time').textContent = data.time;
+            })
+            .catch(() => {
+                document.getElementById('time').textContent = 'Error loading /time';
+            });
+
+        fetch('/info')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('info').textContent = `${data.service} (${data.status})`;
+            })
+            .catch(() => {
+                document.getElementById('info').textContent = 'Error loading /info';
+            });
+    </script>
+</body>
+</html>
